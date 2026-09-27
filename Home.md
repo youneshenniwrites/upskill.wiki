@@ -6,4 +6,6 @@ A software engineering learning journey.
 
 - [Elastic interview prep](Elastic-Interview-Prep) — five mock questions, polished answers and linked reference notes.
 
-Future topics will be added as the journey develops, including Next.js deep dives, OpenTelemetry, Azure and continuous integration / continuous delivery (CI/CD).
+- [OpenTelemetry](OpenTelemetry) — terminology, checkout examples, collection and instrumentation.
+
+Future topics will be added as the journey develops, including Next.js deep dives, Azure and continuous integration / continuous delivery (CI/CD).

@@ -10,3 +10,9 @@
 - [Next.js Revalidation](https://github.com/youneshenniwrites/upskill/wiki/Elastic-Nextjs-Revalidation)
 - [Performance and Observability](https://github.com/youneshenniwrites/upskill/wiki/Elastic-Performance-and-Observability)
 - [Practice Feedback](https://github.com/youneshenniwrites/upskill/wiki/Elastic-Practice-Feedback)
+
+### OpenTelemetry
+
+- [Essentials and shortlist](OpenTelemetry)
+- [Checkout walkthrough](OTel-Checkout-Walkthrough)
+- [Collection and instrumentation](OTel-Collection-and-Instrumentation)

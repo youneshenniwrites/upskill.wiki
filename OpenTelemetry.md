@@ -4,6 +4,14 @@
 
 **OpenTelemetry (OTel)** is a vendor-neutral toolkit for generating, collecting and exporting telemetry. Your observability backend stores and queries it and provides dashboards and alerts. OTel is not itself that backend. [Official introduction](https://opentelemetry.io/docs/what-is-opentelemetry/).
 
+## Three foundational terms
+
+- **Telemetry:** data emitted about a system’s behavior, such as logs, metrics and traces.
+- **Instrumentation:** code or tooling that produces that telemetry.
+- **Observability:** the ability to understand what is happening inside a system by examining its outputs. Having data is useful only if it helps answer questions about behavior.
+
+**Remember:** instrumentation produces telemetry; telemetry supports observability. [Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/).
+
 ## Memorize this shortlist
 
 | Term | Meaning | Question it helps answer |
@@ -19,6 +27,7 @@
 | Metrics | Numeric measurements, often aggregated into time series | How widespread is this, and how is it changing? |
 | OpenTelemetry Collector | Receives, optionally processes, and exports telemetry | How does telemetry reach the backend? |
 | OpenTelemetry Protocol (OTLP) | A standard for transporting telemetry | What format/protocol carries the data? |
+| Metric cardinality | Number of distinct attribute combinations recorded for a metric | How many separate groups must be tracked? |
 | Exporter | Sends telemetry from an application or Collector to a destination | Where does this data go next? |
 
 APM and RUM describe monitoring capabilities. Traces, metrics and logs are telemetry signals. A vendor product may combine all of them. [OTel signals](https://opentelemetry.io/docs/concepts/signals/) · [OTel components](https://opentelemetry.io/docs/concepts/components/).
@@ -32,6 +41,8 @@ APM and RUM describe monitoring capabilities. Traces, metrics and logs are telem
 | Cumulative Layout Shift (CLS) | Visual stability | A late-loading image pushes the payment button down | ≤ 0.1 |
 
 Assess these thresholds at the **75th percentile**, separating mobile and desktop. CLS is a unitless score, not a duration. INP summarizes qualifying interactions across a page visit; a single click delay is an illustration, not always the final INP value. INP measures responsiveness to the next paint, not the full completion time of a network operation. [Core Web Vitals](https://web.dev/articles/vitals) · [Threshold definitions](https://web.dev/articles/defining-core-web-vitals-thresholds).
+
+**Quick recall:** LCP = load; INP = interact; CLS = unexpected movement.
 
 ## Percentiles without confusion
 
@@ -80,7 +91,7 @@ The Collector does not wait until you finish debugging to send telemetry. RUM do
 
 **Memory line:** Metrics show patterns. Traces show a connected journey. Spans isolate operations. Logs add event detail. RUM measures the user’s experience.
 
-These are complementary clues, not guarantees of a root cause or a mandatory investigation order.
+These are complementary clues, not guarantees of a root cause or a mandatory investigation order. In particular, poor INP does not imply a backend p95 spike: browser main-thread work can delay the next paint while API latency remains normal.
 
 ## Continue learning
 

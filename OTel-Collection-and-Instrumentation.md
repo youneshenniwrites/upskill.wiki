@@ -23,6 +23,30 @@ The browser path depends on the chosen browser instrumentation and ingestion set
 
 Give services consistent names and include useful deployment/version context. Follow semantic conventions for common attributes. Keep metric dimensions bounded: route templates such as `/orders/{id}` are generally more useful than millions of unique order URLs.
 
+## Cardinality: count combinations, not just values
+
+A metric’s cardinality is the number of distinct attribute combinations it records. With 5 route templates, 3 methods and 4 status categories, there could be up to **5 × 3 × 4 = 60 combinations**, if all combinations occur. Adding a unique user identifier can multiply that dramatically.
+
+Prefer bounded dimensions such as route templates and methods. A country code has relatively few values compared with a user identifier, but several bounded dimensions can still produce many combinations. More combinations require more aggregation state and can increase backend storage and query costs.
+
+Keep per-request identifiers out of routine metric dimensions; use appropriately controlled traces or logs when that detail is needed. Trace sampling and metric cardinality solve different problems: sampling fewer traces does not fix a metric with unbounded attributes. [Official metrics reference](https://opentelemetry.io/docs/concepts/signals/metrics/).
+
+## A custom span for a frontend action
+
+For a hypothetical Point of Sale (POS) settings form, a useful trace could be:
+
+```text
+save_settings                  [custom browser span]
+└─ POST /settings              [outgoing request span]
+   └─ handle settings request  [server span]
+      ├─ validate_payload     [custom internal span]
+      └─ database operation   [instrumented database call]
+```
+
+Start the browser span when the save action begins and end it when that operation succeeds or fails, including asynchronous work. A click alone could instead be an event; do not assume automatic instrumentation creates a meaningful business span for every button. Supported libraries, initialization and context propagation determine what appears. [Instrumentation guidance](https://opentelemetry.io/docs/concepts/instrumentation/).
+
+This illustrates the diagnostic improvement: move from a generic “save failed” message to locating an instrumented failing operation, correlating its logs and checking aggregate impact. The example does not establish that any particular employer’s system had this exact coverage.
+
 ## Collector pipeline
 
 | Component | Role | Example |

@@ -2,7 +2,7 @@
 
 [← Upskill home](https://github.com/youneshenniwrites/upskill/wiki/Home)
 
-Five mock interview questions with concise, polished answers. These are practice scenarios, not official Elastic interview questions.
+Six mock interview questions with concise, polished answers. These are practice scenarios, not official Elastic interview questions.
 
 ## Questions
 
@@ -11,6 +11,7 @@ Five mock interview questions with concise, polished answers. These are practice
 3. [Incident diagnosis: intermittent slow page loads](#3-incident-diagnosis)
 4. [Debugging: a button fails for some users](#4-debugging)
 5. [Architecture: performance and fresh pricing](#5-architecture)
+6. [CI/CD: safely release a major redesign](#6-cicd-and-safe-release)
 
 ## 1. Prioritization
 
@@ -89,6 +90,26 @@ Five mock interview questions with concise, polished answers. These are practice
 **Remember:** Separate data by freshness requirement, and choose revalidation semantics deliberately.
 
 **Reference:** [Caching fundamentals](https://github.com/youneshenniwrites/upskill/wiki/Elastic-Caching-Fundamentals) · [Next.js revalidation](https://github.com/youneshenniwrites/upskill/wiki/Elastic-Nextjs-Revalidation)
+
+## 6. CI/CD and safe release
+
+**Question:** You’re shipping a major redesign of a high-traffic page on elastic.co. Automated tests and staging checks have passed, but it affects a critical conversion journey. How would you minimize production risk? Cover deployment strategy, feature flags, canary or gradual rollout, monitoring, rollback criteria, and what you would do if metrics degraded slightly without an outage.
+
+**Answer:**
+
+> Because this affects a critical conversion journey, I’d separate deployment from release using a feature flag.
+>
+> I’d deploy the code safely but initially expose it to a very small percentage of production traffic, for example 1–5%, then increase gradually if the metrics remain healthy.
+>
+> Before rollout I’d define success and rollback thresholds. I’d monitor Real User Monitoring (RUM), Core Web Vitals, 95th- and 99th-percentile latency (p95/p99), JavaScript and backend error rates, but also business metrics such as conversion and signup completion. Application Performance Monitoring (APM) would help investigate service and dependency behavior.
+>
+> If those remain within expected thresholds, I’d progressively increase exposure. If there’s a significant regression, I’d disable the feature flag immediately.
+>
+> If performance degrades slightly but there’s no outage, I’d pause the rollout at the current percentage, investigate the affected browser/device/region and traces, and only continue once I understand the regression and the agreed checks support proceeding.
+
+**Remember:** Deploy puts code into production; release exposes functionality. A flag controls exposure, a canary reduces production risk, and an A/B test compares product outcomes. Define thresholds before launch; pause a mildly degraded rollout rather than automatically continuing.
+
+**Extras:** [Deploy vs release and rollout decisions](Elastic-Debugging-and-Safe-Releases#deploy-vs-release) · [RUM vs APM with examples](Elastic-Performance-and-Observability#rum-vs-apm)
 
 ## Extras and revision
 

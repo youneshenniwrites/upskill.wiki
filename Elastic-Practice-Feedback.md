@@ -26,6 +26,14 @@ Keep feedback concise. Introduce abbreviations with the full term first.
 | 4. Debugging | Segmented users and used browser evidence | Treat the symptom as a functional failure; first check what the click triggers | 6/10 |
 | 5. Architecture | Chose Server Components and separate freshness policies | Avoid absolute claims about pricing; include explicit invalidation and correctness monitoring | 7.5/10 |
 
+## Question 6 follow-up
+
+**What went well:** chose a feature flag, gradual exposure and production telemetry.
+
+**Tighten:** distinguish a production canary from internal alpha/beta testing and A/B experiments; agree rollback thresholds before launch; monitor conversion and signup completion; pause a slightly degraded rollout. No numerical score was supplied for this answer.
+
+[Polished answer](Elastic-Interview-Prep#6-cicd-and-safe-release) · [Release extras](Elastic-Debugging-and-Safe-Releases#deploy-vs-release)
+
 ## Common corrections
 
 - Bad Largest Contentful Paint (LCP) does not prove that the browser caused the delay.
@@ -38,6 +46,6 @@ Keep feedback concise. Introduce abbreviations with the full term first.
 
 ## Next practice session
 
-The notes suggested revisiting debugging and domain-specific knowledge before questions 4 and 5 were completed. Use the next session to repeat those answers aloud, then do a rapid-fire review of all five. Focus on choosing signals for the actual symptom and stating the conditions that would change a decision.
+The notes suggested revisiting debugging and domain-specific knowledge before questions 4 and 5 were completed. Use the next session to repeat those answers aloud, then do a rapid-fire review of all six. Focus on choosing signals for the actual symptom and stating the conditions that would change a decision.
 
 OpenTelemetry Protocol (OTLP) appeared only as an abbreviation example in the source notes; a detailed OpenTelemetry lesson was not part of this session.

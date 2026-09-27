@@ -16,6 +16,22 @@
 
 For example, 50 failed requests out of 1,000 is a 5% request error rate. Define the denominator: request failures, JavaScript errors and failed business journeys measure different things. Segment results by route, release, device, browser and geography. Check sample size and the comparison window.
 
+## RUM vs APM
+
+**Real User Monitoring (RUM)** measures what actual users experience in production browsers/devices. Examples include slow Largest Contentful Paint on Safari, poor Interaction to Next Paint on mobile, slower page loads in a region, or JavaScript errors after a release.
+
+**Ask:** “What is the user actually experiencing?”
+
+**Application Performance Monitoring (APM)** helps examine application/service behavior. Examples include a `/pricing` API with p95 latency of 900 milliseconds, a payment service with a 4% error rate, a database query taking 600 milliseconds, or a slow backend dependency. These numbers are illustrative, not universal thresholds.
+
+**Ask:** “What is happening inside my application?”
+
+**Memory line:** RUM = user/browser experience; APM = application/backend performance. Product terminology can overlap: an APM platform may also include RUM.
+
+**Practical chain:** RUM shows affected users → browser timings and APM help explain why. A frontend rendering problem may occur with healthy backend timings, so do not assume every user-experience regression has a backend cause.
+
+Return to [Question 6](Elastic-Interview-Prep#6-cicd-and-safe-release) or [rollout decision guidance](Elastic-Debugging-and-Safe-Releases#monitor-pause-or-roll-back).
+
 ## Browser waterfall
 
 The Network tab shows when documents, scripts, styles, images, fonts and requests load, including their duration and overlap. Use it alongside the Performance panel:

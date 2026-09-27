@@ -8,4 +8,6 @@ A software engineering learning journey.
 
 - [OpenTelemetry](OpenTelemetry) — terminology, checkout examples, collection and instrumentation.
 
-Future topics will be added as the journey develops, including Next.js deep dives, Azure and continuous integration / continuous delivery (CI/CD).
+- [Azure](Azure) — build-first learning plan, 90-day roadmap, practical labs and service reference.
+
+Future topics will be added as the journey develops, including Next.js deep dives and continuous integration / continuous delivery (CI/CD).

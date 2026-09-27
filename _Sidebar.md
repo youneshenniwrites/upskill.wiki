@@ -16,3 +16,10 @@
 - [Essentials and shortlist](OpenTelemetry)
 - [Checkout walkthrough](OTel-Checkout-Walkthrough)
 - [Collection and instrumentation](OTel-Collection-and-Instrumentation)
+
+### Azure
+
+- [Learning overview](Azure)
+- [90-day roadmap](Azure-90-Day-Roadmap)
+- [Practical labs](Azure-Practical-Labs)
+- [Service reference](Azure-Service-Reference)

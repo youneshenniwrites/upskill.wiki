@@ -10,4 +10,6 @@ A software engineering learning journey.
 
 - [Azure](Azure) — build-first learning plan, 90-day roadmap, practical labs and service reference.
 
-Future topics will be added as the journey develops, including Next.js deep dives and continuous integration / continuous delivery (CI/CD).
+- [Next.js](Nextjs) — senior refresher with rendering, data/caching, mutation, security and performance guides.
+
+Future topics will be added as the journey develops, including continuous integration / continuous delivery (CI/CD).

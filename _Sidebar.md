@@ -23,3 +23,10 @@
 - [90-day roadmap](Azure-90-Day-Roadmap)
 - [Practical labs](Azure-Practical-Labs)
 - [Service reference](Azure-Service-Reference)
+
+### Next.js
+
+- [Senior refresher](Nextjs)
+- [Rendering and routing](Nextjs-Rendering-and-Routing)
+- [Data and caching](Nextjs-Data-and-Caching)
+- [Mutations, security and performance](Nextjs-Mutations-Security-and-Performance)

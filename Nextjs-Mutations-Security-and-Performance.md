@@ -31,6 +31,40 @@ Authenticate caller
 
 Show pending state, prevent accidental repeated submission where appropriate, and handle retries/idempotency for operations where duplication matters. Return actionable expected errors rather than relying solely on an error boundary.
 
+## Calling a Server Action from a form
+
+The following sketch assumes application-specific validation, authentication and persistence helpers exist:
+
+```ts
+// app/actions.ts
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { requireUser, parseBooking, saveAuthorizedBooking } from './lib/bookings';
+
+export async function updateBooking(formData: FormData) {
+  const user = await requireUser();
+  const input = parseBooking(formData); // Runtime validation.
+  await saveAuthorizedBooking(user, input); // Enforce ownership/permissions.
+  revalidatePath('/bookings');
+}
+```
+
+```tsx
+// In a React component; bookingId is supplied by your application.
+<form action={updateBooking}>
+  <input type="hidden" name="bookingId" value={bookingId} />
+  <input name="reference" required />
+  <button type="submit">Save booking</button>
+</form>
+```
+
+Import `updateBooking` from the action module in the component. Next.js handles the server request, but submitted values—including hidden fields—remain untrusted. Add pending and validation-error UI in the real form. [Form mutation walkthrough](https://nextjs.org/learn/dashboard-app/mutating-data).
+
+**Memory line:** Server Action = React application → server mutation. Route Handler = HTTP client → endpoint.
+
+Use Route Handlers for webhooks, mobile clients, third-party integrations or explicit HTTP contracts. If an existing backend already owns a mutation shared by several clients, keep that business logic there; an action may call it rather than duplicating it.
+
 ## Security essentials
 
 Keep credentials in server-only code and prevent accidental imports into client modules. Anything returned to a browser can be inspected, including serialized props and action results.
